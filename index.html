@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nibedita Dash | Digital Marketing Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDFAF4;
+      --bg2: #F7F2E6;
+      --surface: #F0E9D8;
+      --surface2: #E8DEC8;
+      --accent: #B8860B;
+      --accent-light: #C9942A;
+      --accent-pale: #F0DBA8;
+      --accent-deep: #7C5A1E;
+      --text: #1E1408;
+      --text2: #3D2C0F;
+      --muted: #8A7055;
+      --muted2: #B09060;
+      --border: rgba(184,134,11,0.18);
+      --border2: rgba(184,134,11,0.32);
+      --card: rgba(253,250,244,0.9);
+      --shadow: 0 2px 24px rgba(124,90,30,0.10);
+      --shadow-lg: 0 8px 48px rgba(124,90,30,0.14);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 9px; height: 9px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transition: transform 0.15s ease;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--accent-light);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transition: transform 0.4s ease, width 0.3s, height 0.3s;
+      opacity: 0.6;
+    }
+
+    /* Subtle linen texture */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1.1rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(16px);
+      background: rgba(253,250,244,0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--accent-deep); letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s;
+      font-family: 'DM Mono', monospace;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta { display: flex; gap: 1rem; }
+    .btn-wa {
+      background: #25D366; color: #fff;
+      padding: 0.5rem 1.2rem; border-radius: 30px;
+      text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+    .btn-resume {
+      border: 1.5px solid var(--accent); color: var(--accent);
+      padding: 0.5rem 1.2rem; border-radius: 30px;
+      text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: all 0.3s; background: transparent;
+    }
+    .btn-resume:hover { background: var(--accent); color: #fff; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 6rem 4rem 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Hero decorative background */
+    .hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+
+    /* Parchment circle ornament */
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--border2);
+    }
+    .hc1 { width: 520px; height: 520px; top: -80px; right: -100px; opacity: 0.5; }
+    .hc2 { width: 360px; height: 360px; top: 30px; right: 20px; opacity: 0.35; }
+    .hc3 { width: 180px; height: 180px; top: 110px; right: 100px; opacity: 0.25; }
+
+    /* Gold dot grid */
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(184,134,11,0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Gold diagonal stripe top */
+    .hero-stripe {
+      position: absolute; top: 0; right: 0;
+      width: 380px; height: 100%;
+      background: linear-gradient(160deg, var(--surface) 0%, transparent 70%);
+      opacity: 0.6;
+    }
+
+    /* Large serif watermark */
+    .hero-watermark {
+      position: absolute; right: -20px; bottom: 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16rem; font-weight: 300; font-style: italic;
+      color: var(--surface2);
+      letter-spacing: -0.04em; line-height: 1;
+      pointer-events: none; user-select: none;
+      opacity: 0.55;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 740px; }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; color: var(--accent);
+      letter-spacing: 0.22em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      animation: fade-up 0.8s ease both;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 36px; height: 1px; background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 300; line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      animation: fade-up 0.8s 0.1s ease both;
+    }
+    h1 span { color: var(--accent); font-style: italic; }
+
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: 1rem; color: var(--muted);
+      max-width: 520px; line-height: 1.75;
+      animation: fade-up 0.8s 0.2s ease both;
+    }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3rem;
+      animation: fade-up 0.8s 0.3s ease both;
+      padding: 1.8rem 2rem;
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+    }
+    .stat { text-align: left; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 600; color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem; color: var(--muted);
+      font-family: 'DM Mono', monospace; letter-spacing: 0.1em;
+      margin-top: 0.3rem;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2rem;
+      animation: fade-up 0.8s 0.4s ease both;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.9rem 2rem; border-radius: 4px;
+      text-decoration: none; font-weight: 600; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: all 0.3s; letter-spacing: 0.04em;
+    }
+    .btn-primary:hover { background: var(--accent-deep); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1.5px solid var(--border2); color: var(--text2);
+      padding: 0.9rem 2rem; border-radius: 4px;
+      text-decoration: none; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: all 0.3s; background: transparent;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: rgba(184,134,11,0.04); }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem; color: var(--muted2);
+      letter-spacing: 0.18em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.8rem;
+      animation: fade-up 1s 0.6s ease both;
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block; width: 1px; height: 36px;
+      background: linear-gradient(to bottom, var(--muted2), transparent);
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; position: relative; }
+    .section-header {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; color: var(--accent);
+      letter-spacing: 0.22em;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300; color: var(--text);
+    }
+    .section-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--border2), transparent);
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--surface); }
+
+    .exp-item {
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 3rem; padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative; cursor: pointer;
+      transition: all 0.35s;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-item::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 2px;
+      background: var(--accent);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.4s ease;
+    }
+    .exp-item:hover::before { transform: scaleY(1); }
+    .exp-item:hover { padding-left: 1.5rem; }
+
+    .exp-company {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 600;
+      color: var(--text2); transition: color 0.3s;
+    }
+    .exp-item:hover .exp-company { color: var(--accent); }
+    .exp-role {
+      font-size: 0.82rem; color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      margin-top: 0.4rem; letter-spacing: 0.05em;
+    }
+    .exp-period {
+      font-size: 0.72rem; color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      margin-top: 0.5rem; letter-spacing: 0.08em;
+    }
+    .exp-location {
+      font-size: 0.72rem; color: var(--muted2);
+      margin-top: 0.3rem;
+    }
+    .exp-toggle-btn {
+      background: none; border: 1px solid var(--border2);
+      color: var(--muted); font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 30px; cursor: pointer;
+      transition: all 0.3s; margin-bottom: 1.2rem;
+    }
+    .exp-toggle-btn:hover, .exp-item.open .exp-toggle-btn {
+      border-color: var(--accent); color: var(--accent);
+      background: rgba(184,134,11,0.06);
+    }
+    .exp-bullets {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .exp-item.open .exp-bullets { max-height: 600px; opacity: 1; }
+    .exp-bullets ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .exp-bullets li {
+      font-size: 0.9rem; color: var(--muted);
+      line-height: 1.75; padding-left: 1.2rem; position: relative;
+    }
+    .exp-bullets li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--accent-light); font-size: 0.68rem; top: 4px;
+    }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .exp-tag {
+      font-size: 0.68rem; font-family: 'DM Mono', monospace;
+      color: var(--accent-deep); border: 1px solid rgba(124,90,30,0.25);
+      padding: 0.2rem 0.65rem; border-radius: 3px;
+      background: rgba(184,134,11,0.07);
+    }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 2rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .skill-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(to right, var(--accent), var(--accent-pale));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .skill-card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-card-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+    .skill-card-title {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent-deep); margin-bottom: 1rem;
+      font-family: 'DM Mono', monospace;
+    }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-pill {
+      font-size: 0.73rem; color: var(--text2);
+      background: var(--surface);
+      padding: 0.25rem 0.65rem; border-radius: 3px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .skill-pill:hover { background: var(--accent-pale); border-color: var(--border2); color: var(--accent-deep); }
+
+    /* CERTIFICATIONS */
+    #certifications { background: var(--surface); }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: all 0.3s; box-shadow: var(--shadow);
+    }
+    .cert-card:hover { border-color: var(--border2); transform: translateX(6px); box-shadow: var(--shadow-lg); }
+    .cert-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: var(--accent-pale); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.88rem; font-weight: 500; line-height: 1.4; color: var(--text2); }
+    .cert-badge {
+      font-size: 0.63rem; font-family: 'DM Mono', monospace;
+      color: var(--accent); margin-top: 0.3rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300; margin-bottom: 1rem; color: var(--text);
+    }
+    .contact-inner h2 em { color: var(--accent); }
+    .contact-inner p { color: var(--muted); line-height: 1.75; margin-bottom: 3rem; }
+    .contact-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 1.8rem; border-radius: 4px;
+      text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      transition: all 0.3s;
+    }
+    .contact-link.email { border: 1.5px solid var(--border2); color: var(--text2); background: var(--card); }
+    .contact-link.email:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+    .contact-link.whatsapp { background: #25D366; color: white; }
+    .contact-link.whatsapp:hover { box-shadow: 0 6px 24px rgba(37,211,102,0.35); transform: translateY(-2px); }
+    .contact-link.linkedin { background: #0077b5; color: white; }
+    .contact-link.linkedin:hover { box-shadow: 0 6px 24px rgba(0,119,181,0.3); transform: translateY(-2px); }
+    .contact-link.download { background: var(--accent); color: #fff; }
+    .contact-link.download:hover { background: var(--accent-deep); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem; color: var(--muted2);
+      letter-spacing: 0.1em;
+    }
+
+    /* DIVIDER ornament */
+    .ornament {
+      text-align: center; margin: 0; padding: 2rem 0 0;
+      color: var(--accent-pale); letter-spacing: 0.4em;
+      font-size: 0.7rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .hero-stats { gap: 1.5rem; padding: 1.2rem 1.2rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+      .scroll-hint { left: 1.5rem; }
+      .hero-watermark { font-size: 8rem; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Floating bar */
+    .float-bar {
+      position: fixed; bottom: 2rem; right: 2rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      z-index: 50;
+    }
+    .float-btn {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1.1rem;
+      transition: all 0.3s; box-shadow: 0 4px 16px rgba(124,90,30,0.18);
+    }
+    .float-wa { background: #25D366; color: white; }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+    .float-li { background: #0077b5; color: white; }
+    .float-li:hover { transform: scale(1.1); }
+    .float-email { background: var(--card); color: var(--accent); border: 1.5px solid var(--border2); }
+    .float-email:hover { transform: scale(1.1); background: var(--accent-pale); }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Floating action buttons -->
+<div class="float-bar">
+  <a class="float-btn float-wa" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank" title="WhatsApp">💬</a>
+  <a class="float-btn float-li" href="https://linkedin.com/in/nibedita-dash-26bb5a219" target="_blank" title="LinkedIn">in</a>
+  <a class="float-btn float-email" href="mailto:nibedita8907@gmail.com" title="Email">✉</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-logo" href="#top">ND.</a>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-cta">
+    <a class="btn-wa" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">
+      💬 WhatsApp
+    </a>
+    <a class="btn-resume" href="nibedita_resume.pdf" download>⬇ Resume</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="hero-stripe"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-circle hc1"></div>
+    <div class="hero-circle hc2"></div>
+    <div class="hero-circle hc3"></div>
+    <div class="hero-watermark">ND</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Digital Marketing Specialist</div>
+    <h1>Nibedita<br><span>Dash</span></h1>
+    <p class="hero-subtitle">
+      5+ years driving organic growth, performance marketing, and marketing automation for B2B brands.
+      Expert in SEO, DV360, Google Ads, Meta Ads, and Salesforce Marketing Cloud.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">35%</div>
+        <div class="stat-label">Lead Growth</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60%</div>
+        <div class="stat-label">Organic Traffic ↑</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Team Members Led</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">
+        💬 Say Hello on WhatsApp
+      </a>
+      <a class="btn-secondary" href="nibedita_resume.pdf" download>⬇ Download Resume</a>
+      <a class="btn-secondary" href="#experience">View Work ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-grid">
+
+    <div class="exp-item reveal" onclick="toggleExp(this)">
+      <div class="exp-meta">
+        <div class="exp-company">DORLE Controls</div>
+        <div class="exp-role">Digital Marketing Specialist</div>
+        <div class="exp-period">📅 June 2023 – Present</div>
+        <div class="exp-location">📍 Pune, India</div>
+      </div>
+      <div class="exp-details">
+        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <div class="exp-bullets">
+          <ul>
+            <li>Led SEO, AEO, GEO SEO, paid search, Meta Ads, LinkedIn Ads, and DV360-aligned programmatic display strategies, increasing qualified leads by 35%.</li>
+            <li>Rebuilt and optimized WordPress + Elementor websites, improving page speed, UX, and engagement by 40%, resulting in lower bounce rates and higher conversion.</li>
+            <li>Executed Google Ads (Search, Display, PMax), Meta Ads, and programmatic display campaigns for EV products, engineering services, VCUs, and staffing solutions.</li>
+            <li>Implemented AI-powered and Zoho-based email automation workflows, improving open rates and lead nurturing efficiency across the sales funnel.</li>
+            <li>Delivered sustained organic traffic growth through technical SEO audits, content strategy execution, and in-depth competitor analysis.</li>
+            <li>Created high-converting blogs, landing pages, product content, case studies, and PR content for automotive, EV, SaaS, and engineering domains.</li>
+            <li>Analyzed campaign and website performance using GA4, Google Search Console, SEMrush, Ahrefs, and Looker Studio to drive data-backed, ROI-focused decisions.</li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">SEO</span><span class="exp-tag">DV360</span><span class="exp-tag">Google Ads</span>
+          <span class="exp-tag">Meta Ads</span><span class="exp-tag">LinkedIn Ads</span><span class="exp-tag">GA4</span>
+          <span class="exp-tag">Zoho</span><span class="exp-tag">WordPress</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal" onclick="toggleExp(this)">
+      <div class="exp-meta">
+        <div class="exp-company">The Enterprise World</div>
+        <div class="exp-role">Team Lead – Digital Marketing</div>
+        <div class="exp-period">📅 July 2022 – June 2023</div>
+        <div class="exp-location">📍 Pune, India</div>
+      </div>
+      <div class="exp-details">
+        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <div class="exp-bullets">
+          <ul>
+            <li>Managed and mentored a 10-member digital marketing team spanning SEO, content creation, paid advertising, and marketing automation.</li>
+            <li>Delivered 60% organic traffic growth through integrated SEO, content marketing, and social media strategy across multiple client accounts.</li>
+            <li>Trained team members on WordPress, Elementor, Google Ads, performance marketing best practices, and analytics tools.</li>
+            <li>Designed and executed multi-channel email marketing campaigns and automated customer journeys for clients across diverse industries.</li>
+            <li>Collaborated with senior leadership on digital growth strategy, monthly reporting, and client success initiatives.</li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">Team Lead</span><span class="exp-tag">SEO</span><span class="exp-tag">Content Marketing</span>
+          <span class="exp-tag">Email Marketing</span><span class="exp-tag">Google Ads</span><span class="exp-tag">Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal" onclick="toggleExp(this)">
+      <div class="exp-meta">
+        <div class="exp-company">Trouve360 Reports</div>
+        <div class="exp-role">Digital Marketing Executive</div>
+        <div class="exp-period">📅 Feb 2022 – June 2022</div>
+        <div class="exp-location">📍 Pune, India</div>
+      </div>
+      <div class="exp-details">
+        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <div class="exp-bullets">
+          <ul>
+            <li>Managed SEO, email marketing, and content campaigns across multiple client websites, improving search rankings and organic visibility.</li>
+            <li>Optimized websites using WordPress & Elementor, enhancing performance metrics including Core Web Vitals and page load speed.</li>
+            <li>Used Google Analytics dashboards to track KPIs and deliver ROI reports to senior stakeholders.</li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">SEO</span><span class="exp-tag">Email Marketing</span>
+          <span class="exp-tag">WordPress</span><span class="exp-tag">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal" onclick="toggleExp(this)">
+      <div class="exp-meta">
+        <div class="exp-company">Seven Boats Academy</div>
+        <div class="exp-role">Digital Marketing Intern</div>
+        <div class="exp-period">📅 2021 – 2022</div>
+        <div class="exp-location">📍 Kolkata, India</div>
+      </div>
+      <div class="exp-details">
+        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <div class="exp-bullets">
+          <ul>
+            <li>Supported social media marketing across Facebook, Instagram, and Pinterest for client campaigns.</li>
+            <li>Assisted in building email marketing templates, automation basics, and campaign execution.</li>
+            <li>Conducted market research and competitor analysis to inform content and paid strategy.</li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">Social Media</span><span class="exp-tag">Email Marketing</span>
+          <span class="exp-tag">Market Research</span><span class="exp-tag">Content</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🚀</div>
+      <div class="skill-card-title">Performance Marketing</div>
+      <div class="skill-list">
+        <span class="skill-pill">Google Ads Search</span><span class="skill-pill">Google Ads Display</span>
+        <span class="skill-pill">PMax</span><span class="skill-pill">Meta Ads</span>
+        <span class="skill-pill">DV360</span><span class="skill-pill">LinkedIn Ads</span>
+        <span class="skill-pill">Lead Generation</span><span class="skill-pill">CRO</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🔍</div>
+      <div class="skill-card-title">SEO & Organic Growth</div>
+      <div class="skill-list">
+        <span class="skill-pill">SEO</span><span class="skill-pill">AEO</span>
+        <span class="skill-pill">GEO SEO</span><span class="skill-pill">AI SEO</span>
+        <span class="skill-pill">Technical SEO</span><span class="skill-pill">Core Web Vitals</span>
+        <span class="skill-pill">SEMrush</span><span class="skill-pill">Ahrefs</span><span class="skill-pill">Search Console</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">⚙️</div>
+      <div class="skill-card-title">Marketing Automation</div>
+      <div class="skill-list">
+        <span class="skill-pill">Salesforce Marketing Cloud</span>
+        <span class="skill-pill">Zoho Campaigns</span>
+        <span class="skill-pill">Email Marketing</span>
+        <span class="skill-pill">Lead Nurturing</span>
+        <span class="skill-pill">Drip Campaigns</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">Analytics & Reporting</div>
+      <div class="skill-list">
+        <span class="skill-pill">GA4</span><span class="skill-pill">Looker Studio</span>
+        <span class="skill-pill">ROI Tracking</span><span class="skill-pill">KPI Reporting</span>
+        <span class="skill-pill">A/B Testing</span><span class="skill-pill">Competitor Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🌐</div>
+      <div class="skill-card-title">Web & Content</div>
+      <div class="skill-list">
+        <span class="skill-pill">WordPress</span><span class="skill-pill">Elementor</span>
+        <span class="skill-pill">UX/UI Optimization</span>
+        <span class="skill-pill">Landing Page Design</span>
+        <span class="skill-pill">Content Strategy</span><span class="skill-pill">Technical Writing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">AI & Emerging</div>
+      <div class="skill-list">
+        <span class="skill-pill">AI-Powered Workflows</span>
+        <span class="skill-pill">AI SEO</span>
+        <span class="skill-pill">Programmatic Display</span>
+        <span class="skill-pill">GEO Marketing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-card reveal"><div class="cert-icon">🎯</div><div><div class="cert-name">Google Ads Search Certification</div><div class="cert-badge">Google</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🖥️</div><div><div class="cert-name">Google Ads Display Certification</div><div class="cert-badge">Google</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📱</div><div><div class="cert-name">Fundamentals of Digital Marketing</div><div class="cert-badge">Google</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🌍</div><div><div class="cert-name">GEO Marketing Certification</div><div class="cert-badge">Verified</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">Advanced AI in Digital Marketing</div><div class="cert-badge">Certified</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📈</div><div><div class="cert-name">Performance Marketing Certification</div><div class="cert-badge">Certified</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">📡</div><div><div class="cert-name">DV360 Certification</div><div class="cert-badge">Google Marketing Platform</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">☁️</div><div><div class="cert-name">Salesforce Marketing Cloud Certification</div><div class="cert-badge">Salesforce</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-num" style="text-align:center;margin-bottom:1rem">04</div>
+    <h2>Let's Work<br><em>Together</em></h2>
+    <p>
+      Open to exciting digital marketing roles, consulting opportunities, and collaborations.
+      Reach out via WhatsApp, email, or LinkedIn — I'd love to connect!
+    </p>
+    <div class="contact-links">
+      <a class="contact-link whatsapp" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">💬 Chat on WhatsApp</a>
+      <a class="contact-link email" href="mailto:nibedita8907@gmail.com">✉ nibedita8907@gmail.com</a>
+      <a class="contact-link linkedin" href="https://linkedin.com/in/nibedita-dash-26bb5a219" target="_blank">in LinkedIn Profile</a>
+      <a class="contact-link download" href="nibedita_resume.pdf" download>⬇ Download Resume</a>
+    </div>
+    <p style="margin-top:2rem;font-size:0.85rem;color:var(--muted);">
+      📞 <a href="tel:+918767659425" style="color:var(--accent);text-decoration:none;">+91 87676 59425</a>
+      &nbsp;·&nbsp; 📍 Pune, India
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Nibedita Dash · Digital Marketing Specialist · Pune, India</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4.5}px, ${my - 4.5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '54px'; ring.style.height = '54px'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '32px'; ring.style.height = '32px'; });
+  });
+
+  function toggleExp(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.exp-item').forEach(e => e.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+    document.querySelectorAll('.exp-toggle-btn').forEach(b => b.textContent = 'Click to expand ▾');
+    const btn = el.querySelector('.exp-toggle-btn');
+    if (!isOpen) btn.textContent = 'Click to collapse ▲';
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.skills-grid .reveal, .cert-grid .reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.07}s`;
+  });
+</script>
+</body>
+</html>
