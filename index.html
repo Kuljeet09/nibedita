@@ -38,7 +38,6 @@
       cursor: none;
     }
 
-    /* Custom cursor */
     .cursor {
       width: 9px; height: 9px;
       background: var(--accent);
@@ -57,7 +56,6 @@
       opacity: 0.6;
     }
 
-    /* Subtle linen texture */
     body::before {
       content: '';
       position: fixed; inset: 0;
@@ -65,7 +63,6 @@
       pointer-events: none; z-index: 0; opacity: 0.5;
     }
 
-    /* NAV */
     nav {
       position: fixed; top: 0; width: 100%; z-index: 100;
       padding: 1.1rem 4rem;
@@ -107,7 +104,6 @@
     }
     .btn-resume:hover { background: var(--accent); color: #fff; }
 
-    /* HERO */
     .hero {
       min-height: 100vh;
       display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
@@ -115,10 +111,8 @@
       position: relative; overflow: hidden;
     }
 
-    /* Hero decorative background */
     .hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 
-    /* Parchment circle ornament */
     .hero-circle {
       position: absolute;
       border-radius: 50%;
@@ -128,14 +122,12 @@
     .hc2 { width: 360px; height: 360px; top: 30px; right: 20px; opacity: 0.35; }
     .hc3 { width: 180px; height: 180px; top: 110px; right: 100px; opacity: 0.25; }
 
-    /* Gold dot grid */
     .hero-dots {
       position: absolute; inset: 0;
       background-image: radial-gradient(circle, rgba(184,134,11,0.12) 1px, transparent 1px);
       background-size: 32px 32px;
     }
 
-    /* Gold diagonal stripe top */
     .hero-stripe {
       position: absolute; top: 0; right: 0;
       width: 380px; height: 100%;
@@ -143,7 +135,6 @@
       opacity: 0.6;
     }
 
-    /* Large serif watermark */
     .hero-watermark {
       position: absolute; right: -20px; bottom: 40px;
       font-family: 'Cormorant Garamond', serif;
@@ -249,7 +240,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* SECTIONS */
     section { padding: 6rem 4rem; position: relative; }
     .section-header {
       display: flex; align-items: center; gap: 1.5rem;
@@ -270,7 +260,6 @@
       background: linear-gradient(to right, var(--border2), transparent);
     }
 
-    /* EXPERIENCE */
     #experience { background: var(--surface); }
 
     .exp-item {
@@ -345,7 +334,6 @@
       background: rgba(184,134,11,0.07);
     }
 
-    /* SKILLS */
     #skills { background: var(--bg); }
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
     .skill-card {
@@ -365,7 +353,6 @@
     }
     .skill-card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
     .skill-card:hover::before { transform: scaleX(1); }
-    .skill-card-icon { font-size: 1.4rem; margin-bottom: 1rem; }
     .skill-card-title {
       font-size: 0.78rem; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -382,7 +369,6 @@
     }
     .skill-pill:hover { background: var(--accent-pale); border-color: var(--border2); color: var(--accent-deep); }
 
-    /* CERTIFICATIONS */
     #certifications { background: var(--surface); }
     .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
     .cert-card {
@@ -406,7 +392,6 @@
       letter-spacing: 0.1em; text-transform: uppercase;
     }
 
-    /* CONTACT */
     #contact { background: var(--bg); }
     .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
     .contact-inner h2 {
@@ -434,7 +419,6 @@
     .contact-link.download { background: var(--accent); color: #fff; }
     .contact-link.download:hover { background: var(--accent-deep); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
 
-    /* FOOTER */
     footer {
       text-align: center; padding: 2rem 4rem;
       border-top: 1px solid var(--border);
@@ -444,14 +428,6 @@
       letter-spacing: 0.1em;
     }
 
-    /* DIVIDER ornament */
-    .ornament {
-      text-align: center; margin: 0; padding: 2rem 0 0;
-      color: var(--accent-pale); letter-spacing: 0.4em;
-      font-size: 0.7rem;
-    }
-
-    /* MOBILE */
     @media (max-width: 768px) {
       nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
@@ -463,14 +439,12 @@
       .hero-watermark { font-size: 8rem; }
     }
 
-    /* Scroll reveal */
     .reveal {
       opacity: 0; transform: translateY(36px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Floating bar */
     .float-bar {
       position: fixed; bottom: 2rem; right: 2rem;
       display: flex; flex-direction: column; gap: 0.8rem;
@@ -495,14 +469,12 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursor-ring"></div>
 
-<!-- Floating action buttons -->
 <div class="float-bar">
   <a class="float-btn float-wa" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank" title="WhatsApp">💬</a>
   <a class="float-btn float-li" href="https://linkedin.com/in/nibedita-dash-26bb5a219" target="_blank" title="LinkedIn">in</a>
   <a class="float-btn float-email" href="mailto:nibedita8907@gmail.com" title="Email">✉</a>
 </div>
 
-<!-- NAVIGATION -->
 <nav>
   <a class="nav-logo" href="#top">ND.</a>
   <div class="nav-links">
@@ -513,9 +485,9 @@
   </div>
   <div class="nav-cta">
     <a class="btn-wa" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">
-      💬 WhatsApp
+      WhatsApp
     </a>
-    <a class="btn-resume" href="nibedita_resume.pdf" download>⬇ Resume</a>
+    <a class="btn-resume" href="nibedita_resume.pdf" download>Download Resume</a>
   </div>
 </nav>
 
@@ -535,7 +507,7 @@
     <h1>Nibedita<br><span>Dash</span></h1>
     <p class="hero-subtitle">
       5+ years driving organic growth, performance marketing, and marketing automation for B2B brands.
-      Expert in SEO, DV360, Google Ads, Meta Ads, and Salesforce Marketing Cloud.
+      Expert in SEO, Google Ads, Meta Ads, and email marketing automation.
     </p>
 
     <div class="hero-stats">
@@ -549,7 +521,7 @@
       </div>
       <div class="stat">
         <div class="stat-num">60%</div>
-        <div class="stat-label">Organic Traffic ↑</div>
+        <div class="stat-label">Organic Traffic Up</div>
       </div>
       <div class="stat">
         <div class="stat-num">10</div>
@@ -559,10 +531,10 @@
 
     <div class="hero-actions">
       <a class="btn-primary" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">
-        💬 Say Hello on WhatsApp
+        Say Hello on WhatsApp
       </a>
-      <a class="btn-secondary" href="nibedita_resume.pdf" download>⬇ Download Resume</a>
-      <a class="btn-secondary" href="#experience">View Work ↓</a>
+      <a class="btn-secondary" href="nibedita_resume.pdf" download>Download Resume</a>
+      <a class="btn-secondary" href="#experience">View Work</a>
     </div>
   </div>
 
@@ -581,18 +553,18 @@
 
     <div class="exp-item reveal" onclick="toggleExp(this)">
       <div class="exp-meta">
-        <div class="exp-company">DORLE Controls</div>
+        <div class="exp-company">Dorle Controls</div>
         <div class="exp-role">Digital Marketing Specialist</div>
-        <div class="exp-period">📅 June 2023 – Present</div>
-        <div class="exp-location">📍 Pune, India</div>
+        <div class="exp-period">June 2023 – Present</div>
+        <div class="exp-location">Pune, India</div>
       </div>
       <div class="exp-details">
-        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <button class="exp-toggle-btn">Click to expand</button>
         <div class="exp-bullets">
           <ul>
-            <li>Led SEO, AEO, GEO SEO, paid search, Meta Ads, LinkedIn Ads, and DV360-aligned programmatic display strategies, increasing qualified leads by 35%.</li>
+            <li>Led SEO, AEO, GEO SEO, paid search, Meta Ads, and LinkedIn Ads strategies, increasing qualified leads by 35%.</li>
             <li>Rebuilt and optimized WordPress + Elementor websites, improving page speed, UX, and engagement by 40%, resulting in lower bounce rates and higher conversion.</li>
-            <li>Executed Google Ads (Search, Display, PMax), Meta Ads, and programmatic display campaigns for EV products, engineering services, VCUs, and staffing solutions.</li>
+            <li>Executed Google Ads (Search, Display, PMax) and Meta Ads campaigns for EV products, engineering services, VCUs, and staffing solutions.</li>
             <li>Implemented AI-powered and Zoho-based email automation workflows, improving open rates and lead nurturing efficiency across the sales funnel.</li>
             <li>Delivered sustained organic traffic growth through technical SEO audits, content strategy execution, and in-depth competitor analysis.</li>
             <li>Created high-converting blogs, landing pages, product content, case studies, and PR content for automotive, EV, SaaS, and engineering domains.</li>
@@ -600,7 +572,7 @@
           </ul>
         </div>
         <div class="exp-tags">
-          <span class="exp-tag">SEO</span><span class="exp-tag">DV360</span><span class="exp-tag">Google Ads</span>
+          <span class="exp-tag">SEO</span><span class="exp-tag">Google Ads</span>
           <span class="exp-tag">Meta Ads</span><span class="exp-tag">LinkedIn Ads</span><span class="exp-tag">GA4</span>
           <span class="exp-tag">Zoho</span><span class="exp-tag">WordPress</span>
         </div>
@@ -611,11 +583,11 @@
       <div class="exp-meta">
         <div class="exp-company">The Enterprise World</div>
         <div class="exp-role">Team Lead – Digital Marketing</div>
-        <div class="exp-period">📅 July 2022 – June 2023</div>
-        <div class="exp-location">📍 Pune, India</div>
+        <div class="exp-period">July 2022 – June 2023</div>
+        <div class="exp-location">Pune, India</div>
       </div>
       <div class="exp-details">
-        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <button class="exp-toggle-btn">Click to expand</button>
         <div class="exp-bullets">
           <ul>
             <li>Managed and mentored a 10-member digital marketing team spanning SEO, content creation, paid advertising, and marketing automation.</li>
@@ -636,15 +608,15 @@
       <div class="exp-meta">
         <div class="exp-company">Trouve360 Reports</div>
         <div class="exp-role">Digital Marketing Executive</div>
-        <div class="exp-period">📅 Feb 2022 – June 2022</div>
-        <div class="exp-location">📍 Pune, India</div>
+        <div class="exp-period">Feb 2022 – June 2022</div>
+        <div class="exp-location">Pune, India</div>
       </div>
       <div class="exp-details">
-        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <button class="exp-toggle-btn">Click to expand</button>
         <div class="exp-bullets">
           <ul>
             <li>Managed SEO, email marketing, and content campaigns across multiple client websites, improving search rankings and organic visibility.</li>
-            <li>Optimized websites using WordPress & Elementor, enhancing performance metrics including Core Web Vitals and page load speed.</li>
+            <li>Optimized websites using WordPress and Elementor, enhancing performance metrics including Core Web Vitals and page load speed.</li>
             <li>Used Google Analytics dashboards to track KPIs and deliver ROI reports to senior stakeholders.</li>
           </ul>
         </div>
@@ -659,11 +631,11 @@
       <div class="exp-meta">
         <div class="exp-company">Seven Boats Academy</div>
         <div class="exp-role">Digital Marketing Intern</div>
-        <div class="exp-period">📅 2021 – 2022</div>
-        <div class="exp-location">📍 Kolkata, India</div>
+        <div class="exp-period">2021 – 2022</div>
+        <div class="exp-location">Kolkata, India</div>
       </div>
       <div class="exp-details">
-        <button class="exp-toggle-btn">Click to expand ▾</button>
+        <button class="exp-toggle-btn">Click to expand</button>
         <div class="exp-bullets">
           <ul>
             <li>Supported social media marketing across Facebook, Instagram, and Pinterest for client campaigns.</li>
@@ -691,18 +663,16 @@
 
   <div class="skills-grid">
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🚀</div>
       <div class="skill-card-title">Performance Marketing</div>
       <div class="skill-list">
         <span class="skill-pill">Google Ads Search</span><span class="skill-pill">Google Ads Display</span>
         <span class="skill-pill">PMax</span><span class="skill-pill">Meta Ads</span>
-        <span class="skill-pill">DV360</span><span class="skill-pill">LinkedIn Ads</span>
+        <span class="skill-pill">LinkedIn Ads</span>
         <span class="skill-pill">Lead Generation</span><span class="skill-pill">CRO</span>
       </div>
     </div>
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🔍</div>
-      <div class="skill-card-title">SEO & Organic Growth</div>
+      <div class="skill-card-title">SEO and Organic Growth</div>
       <div class="skill-list">
         <span class="skill-pill">SEO</span><span class="skill-pill">AEO</span>
         <span class="skill-pill">GEO SEO</span><span class="skill-pill">AI SEO</span>
@@ -711,19 +681,17 @@
       </div>
     </div>
     <div class="skill-card reveal">
-      <div class="skill-card-icon">⚙️</div>
       <div class="skill-card-title">Marketing Automation</div>
       <div class="skill-list">
-        <span class="skill-pill">Salesforce Marketing Cloud</span>
         <span class="skill-pill">Zoho Campaigns</span>
         <span class="skill-pill">Email Marketing</span>
         <span class="skill-pill">Lead Nurturing</span>
         <span class="skill-pill">Drip Campaigns</span>
+        <span class="skill-pill">AI-Powered Workflows</span>
       </div>
     </div>
     <div class="skill-card reveal">
-      <div class="skill-card-icon">📊</div>
-      <div class="skill-card-title">Analytics & Reporting</div>
+      <div class="skill-card-title">Analytics and Reporting</div>
       <div class="skill-list">
         <span class="skill-pill">GA4</span><span class="skill-pill">Looker Studio</span>
         <span class="skill-pill">ROI Tracking</span><span class="skill-pill">KPI Reporting</span>
@@ -731,23 +699,21 @@
       </div>
     </div>
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🌐</div>
-      <div class="skill-card-title">Web & Content</div>
+      <div class="skill-card-title">Web and Content</div>
       <div class="skill-list">
         <span class="skill-pill">WordPress</span><span class="skill-pill">Elementor</span>
-        <span class="skill-pill">UX/UI Optimization</span>
+        <span class="skill-pill">UX Optimization</span>
         <span class="skill-pill">Landing Page Design</span>
         <span class="skill-pill">Content Strategy</span><span class="skill-pill">Technical Writing</span>
       </div>
     </div>
     <div class="skill-card reveal">
-      <div class="skill-card-icon">🤖</div>
-      <div class="skill-card-title">AI & Emerging</div>
+      <div class="skill-card-title">AI and Emerging Tools</div>
       <div class="skill-list">
-        <span class="skill-pill">AI-Powered Workflows</span>
+        <span class="skill-pill">AI-Powered Marketing</span>
         <span class="skill-pill">AI SEO</span>
-        <span class="skill-pill">Programmatic Display</span>
         <span class="skill-pill">GEO Marketing</span>
+        <span class="skill-pill">Programmatic Basics</span>
       </div>
     </div>
   </div>
@@ -762,14 +728,12 @@
   </div>
 
   <div class="cert-grid">
-    <div class="cert-card reveal"><div class="cert-icon">🎯</div><div><div class="cert-name">Google Ads Search Certification</div><div class="cert-badge">Google</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">🖥️</div><div><div class="cert-name">Google Ads Display Certification</div><div class="cert-badge">Google</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">📱</div><div><div class="cert-name">Fundamentals of Digital Marketing</div><div class="cert-badge">Google</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">🌍</div><div><div class="cert-name">GEO Marketing Certification</div><div class="cert-badge">Verified</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">🤖</div><div><div class="cert-name">Advanced AI in Digital Marketing</div><div class="cert-badge">Certified</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">📈</div><div><div class="cert-name">Performance Marketing Certification</div><div class="cert-badge">Certified</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">📡</div><div><div class="cert-name">DV360 Certification</div><div class="cert-badge">Google Marketing Platform</div></div></div>
-    <div class="cert-card reveal"><div class="cert-icon">☁️</div><div><div class="cert-name">Salesforce Marketing Cloud Certification</div><div class="cert-badge">Salesforce</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">G</div><div><div class="cert-name">Google Ads Search Certification</div><div class="cert-badge">Google</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">G</div><div><div class="cert-name">Google Ads Display Certification</div><div class="cert-badge">Google</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">G</div><div><div class="cert-name">Fundamentals of Digital Marketing</div><div class="cert-badge">Google</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">M</div><div><div class="cert-name">GEO Marketing Certification</div><div class="cert-badge">Verified</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">AI</div><div><div class="cert-name">Advanced AI in Digital Marketing</div><div class="cert-badge">Certified</div></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">P</div><div><div class="cert-name">Performance Marketing Certification</div><div class="cert-badge">Certified</div></div></div>
   </div>
 </section>
 
@@ -780,23 +744,23 @@
     <h2>Let's Work<br><em>Together</em></h2>
     <p>
       Open to exciting digital marketing roles, consulting opportunities, and collaborations.
-      Reach out via WhatsApp, email, or LinkedIn — I'd love to connect!
+      Reach out via WhatsApp, email, or LinkedIn — I would love to connect.
     </p>
     <div class="contact-links">
-      <a class="contact-link whatsapp" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">💬 Chat on WhatsApp</a>
-      <a class="contact-link email" href="mailto:nibedita8907@gmail.com">✉ nibedita8907@gmail.com</a>
-      <a class="contact-link linkedin" href="https://linkedin.com/in/nibedita-dash-26bb5a219" target="_blank">in LinkedIn Profile</a>
-      <a class="contact-link download" href="nibedita_resume.pdf" download>⬇ Download Resume</a>
+      <a class="contact-link whatsapp" href="https://wa.me/918767659425?text=Hi%20Nibedita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank">Chat on WhatsApp</a>
+      <a class="contact-link email" href="mailto:nibedita8907@gmail.com">nibedita8907@gmail.com</a>
+      <a class="contact-link linkedin" href="https://linkedin.com/in/nibedita-dash-26bb5a219" target="_blank">LinkedIn Profile</a>
+      <a class="contact-link download" href="nibedita_resume.pdf" download>Download Resume</a>
     </div>
     <p style="margin-top:2rem;font-size:0.85rem;color:var(--muted);">
-      📞 <a href="tel:+918767659425" style="color:var(--accent);text-decoration:none;">+91 87676 59425</a>
-      &nbsp;·&nbsp; 📍 Pune, India
+      <a href="tel:+918767659425" style="color:var(--accent);text-decoration:none;">+91 87676 59425</a>
+      &nbsp;·&nbsp; Pune, India
     </p>
   </div>
 </section>
 
 <footer>
-  <p>© 2025 Nibedita Dash · Digital Marketing Specialist · Pune, India</p>
+  <p>2025 Nibedita Dash · Digital Marketing Specialist · Pune, India</p>
 </footer>
 
 <script>
@@ -823,9 +787,9 @@
     const isOpen = el.classList.contains('open');
     document.querySelectorAll('.exp-item').forEach(e => e.classList.remove('open'));
     if (!isOpen) el.classList.add('open');
-    document.querySelectorAll('.exp-toggle-btn').forEach(b => b.textContent = 'Click to expand ▾');
+    document.querySelectorAll('.exp-toggle-btn').forEach(b => b.textContent = 'Click to expand');
     const btn = el.querySelector('.exp-toggle-btn');
-    if (!isOpen) btn.textContent = 'Click to collapse ▲';
+    if (!isOpen) btn.textContent = 'Click to collapse';
   }
 
   const observer = new IntersectionObserver(entries => {
